@@ -1,0 +1,50 @@
+name: quickstart
+
+# Runs the README quick start with the released apkg binary, against a
+# throwaway local registry instead of quay.io.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APKG_VERSION: 0.2.0
+  REGISTRY: localhost:5000/demo
+
+jobs:
+  quickstart:
+    runs-on: ubuntu-latest
+    services:
+      registry:
+        image: docker.io/library/registry:2
+        ports:
+          - 5000:5000
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install apkg
+        run: |
+          name="apkg-${APKG_VERSION}-x86_64-unknown-linux-musl"
+          wget -q "https://github.com/cidrblock/apkg/releases/download/v${APKG_VERSION}/${name}.tar.gz"
+          tar xzf "${name}.tar.gz"
+          chmod +x "${name}/apkg"
+          sudo mv "${name}/apkg" /usr/local/bin/
+          apkg --version
+      - name: Doctor
+        run: apkg doctor --registry "$REGISTRY" --insecure
+      - name: Build
+        run: |
+          apkg build
+          apkg inspect localhost/apkg-ee-test:0.1.0 | tee /tmp/local.json
+          jq -e '.ansible.collections | map(.namespace + "." + .name) | index("cisco.ios")' /tmp/local.json
+      - name: Publish
+        run: apkg publish --registry "$REGISTRY" --insecure
+      - name: Inspect the published EE
+        run: |
+          apkg inspect "$REGISTRY/apkg-ee-test:0.1.0" --pull | tee /tmp/pub.json
+          jq -e '.ansible.collections | map(.namespace + "." + .name) | index("cisco.ios")' /tmp/pub.json
+      - name: Show the manifests with plain GET calls
+        run: SCHEME=http ./show-manifests.sh "$REGISTRY/apkg-ee-test:0.1.0"

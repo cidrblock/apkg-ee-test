@@ -1,0 +1,13 @@
+# apkg settings for this EE. Every key is optional; see
+# https://github.com/cidrblock/apkg#configuration-apkgtoml
+
+[registry]
+# quay.io does not allow nested repository paths, so publish straight to
+# <registry>/<name> instead of the default <registry>/ee/<name>.
+ee_path = "{name}"
+
+[ee]
+name = "apkg-ee-test"
+version = "0.1.0"
+description = "Example network EE (cisco.ios) built and published with apkg"
+maintainers = ["Bradley Thornton <bthornto@redhat.com>"]
