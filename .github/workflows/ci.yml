@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  APKG_VERSION: 0.7.0
+  APKG_VERSION: 0.8.0
   REGISTRY: localhost:5000/demo
 
 jobs:
