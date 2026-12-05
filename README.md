@@ -19,10 +19,10 @@ own toolchain image.
 ```sh
 # 1. Install apkg (Linux x86_64 shown; use aarch64-unknown-linux-musl,
 #    x86_64-apple-darwin or aarch64-apple-darwin for other machines)
-wget https://github.com/cidrblock/apkg/releases/download/v0.10.0/apkg-0.10.0-x86_64-unknown-linux-musl.tar.gz
-tar xzf apkg-0.10.0-x86_64-unknown-linux-musl.tar.gz
-chmod +x apkg-0.10.0-x86_64-unknown-linux-musl/apkg
-sudo mv apkg-0.10.0-x86_64-unknown-linux-musl/apkg /usr/local/bin/   # or anywhere on your PATH
+wget https://github.com/cidrblock/apkg/releases/download/v0.11.0/apkg-0.11.0-x86_64-unknown-linux-musl.tar.gz
+tar xzf apkg-0.11.0-x86_64-unknown-linux-musl.tar.gz
+chmod +x apkg-0.11.0-x86_64-unknown-linux-musl/apkg
+sudo mv apkg-0.11.0-x86_64-unknown-linux-musl/apkg /usr/local/bin/   # or anywhere on your PATH
 
 # 2. Get this EE
 git clone https://github.com/cidrblock/apkg-ee-test
